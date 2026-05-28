@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS draws (
+    id SERIAL PRIMARY KEY,
+    status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
+    winning_combination VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS tickets (
+    id SERIAL PRIMARY KEY,
+    draw_id INTEGER NOT NULL REFERENCES draws(id) ON DELETE CASCADE,
+    combination VARCHAR(100) NOT NULL,
+    status VARCHAR(20) DEFAULT 'PENDING',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_tickets_draw_id ON tickets(draw_id);
+CREATE INDEX IF NOT EXISTS idx_draws_status ON draws(status);
